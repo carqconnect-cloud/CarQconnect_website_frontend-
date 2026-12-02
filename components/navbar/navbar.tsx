@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useRef } from "react";
-const links = [ { label: "HOME", href: "/" }, { label: "FEATURES", href: "/features" }, { label: "HOW IT WORKS", href: "/how-it-works" }, { label: "FAQ", href: "/faq" }, { label: "SUPPORT", href: "/support" } ];
+const links = [ { label: "HOME", href: "/" }, { label: "FEATURES", href: "/features" }, { label: "HOW IT WORKS", href: "/how-it-works" }, { label: "FAQ", href: "/faq" }, { label: "SUPPORT", href: "/support" }, { label: "EARLY ACCESS", href: "https://car-q-connect-form-qr.vercel.app/?source=qr" } ];
 
 const INTER = "var(--font-inter), 'Inter', system-ui, sans-serif";
 
@@ -103,14 +103,17 @@ export function Navbar() {
             <nav className="flex items-center gap-[clamp(10px,1.25vw,26px)]" aria-label="Main">
               {links.map((link) => {
                 const isActive = (link.href === '/' && pathname === '/') || (link.href !== '/' && pathname.startsWith(link.href));
+                const isEarlyAccess = link.label === "EARLY ACCESS";
                 return (
                   <Link 
                     key={link.label} 
                     href={link.href}
                     style={{ fontFamily: INTER }}
-                    className={`whitespace-nowrap font-semibold tracking-[0.02em] transition-all duration-200 ${
-                      isActive ? 'text-[#ff6a00]' : 'text-[#131316] hover:text-[#ff6a00]'
-                    } text-[clamp(12px,0.85vw,14px)] min-[1280px]:text-[14.5px] min-[1440px]:text-[15px] py-2`}
+                    className={`whitespace-nowrap font-semibold tracking-[0.02em] transition-all duration-200 text-[clamp(12px,0.85vw,14px)] min-[1280px]:text-[14.5px] min-[1440px]:text-[15px] ${
+                      isEarlyAccess
+                        ? 'rounded-lg bg-[#ff5a00] px-3 py-2 text-white shadow-sm hover:bg-[#e94f00]'
+                        : `${isActive ? 'text-[#ff6a00]' : 'text-[#131316] hover:text-[#ff6a00]'} py-2`
+                    }`}
                   >
                     {link.label}
                   </Link>
@@ -181,15 +184,18 @@ export function Navbar() {
             <nav className="flex flex-col gap-1 py-1">
               {links.map((link) => {
                 const isActive = (link.href === '/' && pathname === '/') || (link.href !== '/' && pathname.startsWith(link.href));
+                const isEarlyAccess = link.label === "EARLY ACCESS";
                 return (
                   <Link 
                     key={link.label} 
                     href={link.href}
                     onClick={closeMenu}
                     className={`flex items-center min-h-[44px] px-3.5 rounded-xl text-[13px] font-semibold uppercase tracking-wider transition-colors ${
-                      isActive 
-                        ? 'bg-[#FF5A00]/10 text-[#FF5A00] font-bold' 
-                        : 'text-[#12131A] hover:bg-[#F7F8FC] hover:text-[#FF5A00]'
+                      isEarlyAccess
+                        ? 'bg-[#FF5A00] text-white font-bold hover:bg-[#e94f00]'
+                        : isActive
+                          ? 'bg-[#FF5A00]/10 text-[#FF5A00] font-bold'
+                          : 'text-[#12131A] hover:bg-[#F7F8FC] hover:text-[#FF5A00]'
                     }`}
                   >
                     {link.label}
